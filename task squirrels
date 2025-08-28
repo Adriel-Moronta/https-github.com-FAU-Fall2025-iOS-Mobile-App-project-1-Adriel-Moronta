@@ -9,7 +9,7 @@
 import UIKit
 import MapKit
 
-// TODO: Import PhotosUI-DONE
+// TODO: Import PhotosUI -DONE
 import PhotosUI
 
 class TaskDetailViewController: UIViewController {
@@ -19,6 +19,7 @@ class TaskDetailViewController: UIViewController {
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var descriptionLabel: UILabel!
     @IBOutlet private weak var attachPhotoButton: UIButton!
+    @IBOutlet weak var viewPhoto: UIButton!
 
     // MapView outlet
     @IBOutlet private weak var mapView: MKMapView!
@@ -28,10 +29,10 @@ class TaskDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // TODO: Register custom annotation view
+        // TODO: Register custom annotation view -DONE
         // Register custom annotation view
         mapView.register(TaskAnnotationView.self, forAnnotationViewWithReuseIdentifier: TaskAnnotationView.identifier)
-        // TODO: Set mapView delegate
+        // TODO: Set mapView delegate -DONE
         // Set mapView delegate
         mapView.delegate = self
         
@@ -60,6 +61,7 @@ class TaskDetailViewController: UIViewController {
         completedLabel.textColor = color
 
         mapView.isHidden = !task.isComplete
+        viewPhoto.isHidden = !task.isComplete
         attachPhotoButton.isHidden = task.isComplete
     }
 
@@ -138,8 +140,6 @@ class TaskDetailViewController: UIViewController {
     }
 }
 
-// TODO: Conform to PHPickerViewControllerDelegate + implement required method(s) -DONE
-
 // TODO: Conform to MKMapKitDelegate + implement mapView(_:viewFor:) delegate method. -DONE
 extension TaskDetailViewController: MKMapViewDelegate {
     // Implement mapView(_:viewFor:) delegate method.
@@ -196,6 +196,7 @@ extension TaskDetailViewController {
         present(alertController, animated: true)
     }
 }
+// TODO: Conform to PHPickerViewControllerDelegate + implement required method(s) -DONE
 extension TaskDetailViewController: PHPickerViewControllerDelegate {
     func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) { // This is where we'll get the picked image in the next step...
         // Dismiss the picker, UIImage was put here
@@ -245,5 +246,16 @@ extension TaskDetailViewController: PHPickerViewControllerDelegate {
         print("📍 Image location coordinate: \(location.coordinate)")
     }
     
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+
+            // Segue to Detail View Controller
+         if segue.identifier == "PhotoSegue" {
+             if let photoViewController = segue.destination as? PhotoViewController {
+                 photoViewController.task = task
+              }
+          }
+      }
+}
+
 
 }
