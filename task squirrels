@@ -1,6 +1,7 @@
 //
 //  TaskDetailViewController.swift
 //  lab-task-squirrel
+//  Edited by Adriel Moronta, Z23651560.
 //
 //  Created by Charlie Hieger on 11/15/22.
 //
@@ -38,6 +39,7 @@ class TaskDetailViewController: UIViewController {
         updateUI()
         updateMapView()
     }
+    
 
     /// Configure UI for the given task
     private func updateUI() {
@@ -114,7 +116,17 @@ class TaskDetailViewController: UIViewController {
 
     func updateMapView() {
         // TODO: Set map viewing region and scale
+        // Make sure the task has image location.
+        guard let imageLocation = task.imageLocation else { return }
 
+        // Get the coordinate from the image location. This is the latitude / longitude of the location.
+        // https://developer.apple.com/documentation/mapkit/mkmapview
+        let coordinate = imageLocation.coordinate
+
+        // Set the map view's region based on the coordinate of the image.
+        // The span represents the maps's "zoom level". A smaller value yields a more "zoomed in" map area, while a larger value is more "zoomed out".
+        let region = MKCoordinateRegion(center: coordinate, span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01))
+        mapView.setRegion(region, animated: true)
         // TODO: Add annotation to map view
     }
 }
@@ -163,7 +175,7 @@ extension TaskDetailViewController {
 }
 extension TaskDetailViewController: PHPickerViewControllerDelegate {
     func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) { // This is where we'll get the picked image in the next step...
-        // Dismiss the picker
+        // Dismiss the picker, UIImage was put here
         picker.dismiss(animated: true)
 
         // Get the selected image asset (we can grab the 1st item in the array since we only allowed a selection limit of 1)
